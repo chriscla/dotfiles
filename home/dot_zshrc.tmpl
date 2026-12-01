@@ -137,6 +137,8 @@ alias dcpe='${EDITOR:-vim} /opt/docker/docker-compose.yml'
 alias install-rust="curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- --no-modify-path -y"
 alias appdata="cd /opt/appdata"
 alias chownmedia='() { sudo chown -R media:media $1;sudo chmod -R g+rws,o+r $1 ;}'
+# Work-only aliases (age-encrypted in chezmoi, deployed to work machines only)
+[[ -r "$HOME/.dotfile_extras/work-aliases.zsh" ]] && source "$HOME/.dotfile_extras/work-aliases.zsh"
 # SSH wrapper: tint tmux pane background to indicate remote session
 ssh() {
   if [[ -n "$TMUX" ]]; then

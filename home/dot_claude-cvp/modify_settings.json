@@ -1,0 +1,23 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /*
+  Overlay only the statusLine from the shared Claude settings onto the live
+  ~/.claude-cvp/settings.json (the claude-cvp profile). Everything else in that
+  file -- plugins, marketplaces, model -- is left as Claude Code wrote it.
+  The wrapper shows a "CVP" badge based on CLAUDE_CONFIG_DIR.
+*/ -}}
+{{- $cur := dict -}}
+{{- if trim .chezmoi.stdin -}}
+{{-   $cur = fromJson .chezmoi.stdin -}}
+{{- end -}}
+{{- $man := pick (includeTemplate "claude-settings.json" . | fromJson) "statusLine" -}}
+{{- range $k, $v := $man -}}
+{{-   $old := get $cur $k -}}
+{{-   if and (kindIs "map" $v) (kindIs "map" $old) -}}
+{{-     range $k2, $v2 := $v -}}
+{{-       $_ := set $old $k2 $v2 -}}
+{{-     end -}}
+{{-   else -}}
+{{-     $_ := set $cur $k $v -}}
+{{-   end -}}
+{{- end -}}
+{{- toPrettyJson $cur }}
