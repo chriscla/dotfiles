@@ -6,6 +6,19 @@ export COLORTERM="truecolor"
 
 # Stable SSH agent socket for forwarded agents (see ~/.ssh/rc).
 # Survives SSH reconnects inside long-running tmux sessions.
+# ~/.ssh/rc repoints the link at each login, so when the newest login exits
+# the link dangles while older logins still have a live agent. Heal it by
+# relinking to any live forwarded socket we own (ssh-add exits 2 if dead).
+if [[ -L "$HOME/.ssh/ssh_auth_sock" && ! -S "$HOME/.ssh/ssh_auth_sock" ]]; then
+  for _sock in /tmp/ssh-*/agent.*(N=U); do
+    SSH_AUTH_SOCK="$_sock" ssh-add -l >/dev/null 2>&1
+    if (( $? != 2 )); then
+      ln -sfn "$_sock" "$HOME/.ssh/ssh_auth_sock"
+      break
+    fi
+  done
+  unset _sock
+fi
 if [[ -S "$HOME/.ssh/ssh_auth_sock" || -L "$HOME/.ssh/ssh_auth_sock" ]]; then
   export SSH_AUTH_SOCK="$HOME/.ssh/ssh_auth_sock"
 fi
