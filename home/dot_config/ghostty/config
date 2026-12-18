@@ -8,3 +8,4 @@ font-thicken = true
 theme = "Dracula+"
 
 shell-integration-features = ssh-env,ssh-terminfo
+clipboard-paste-protection = false

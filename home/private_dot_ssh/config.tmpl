@@ -29,6 +29,10 @@ AddKeysToAgent yes
 # criteria", breaking every ssh invocation on that host. 10.3 accepts both
 # forms. Unquoted is fine: $HOME contains no spaces on any target platform.
 
+# Machine-local hosts that must not appear in this public repo. Kept outside
+# chezmoi; a missing file is ignored. Must precede the first Host/Match so it
+# applies globally.
+Include ~/.ssh/config.local
 {{- /* Windows OpenSSH runs `exec` through cmd.exe, which has no `test`,
        so these blocks only print an error there. On Windows Bitwarden serves
        the default \\.\pipe\openssh-ssh-agent anyway, so nothing is lost. */}}

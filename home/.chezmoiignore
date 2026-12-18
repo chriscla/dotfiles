@@ -72,8 +72,6 @@ Library/
 # .ssh/rc, .ssh/config, and the .pub files carry no secrets, so they still
 # deploy -- a forwarded agent needs the .pub to select a key.
 .ssh/id_ed25519
-.ssh/id_holiest
-.ssh/ansible_rsa
 **/*.age
 {{ end }}
 
